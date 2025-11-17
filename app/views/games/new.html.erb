@@ -1,0 +1,20 @@
+<div class="container mt-5 text-center">
+  <h1 class="mb-4 text-primary">New game</h1>
+
+  <div class="d-flex flex-wrap justify-content-center mb-4">
+    <% @letters.each do |letter| %>
+      <div class="letter-tile m-2 d-flex align-items-center justify-content-center">
+        <%= letter %>
+      </div>
+    <% end %>
+  </div>
+ <%= form_with url: score_path, method: :post, data: { turbo: false }, class: "mx-auto" do %>
+    <%= hidden_field_tag :letters, @letters.join(" ") %>
+    <div class="mb-3">
+      <%= label_tag :word, "Type a word:" %>
+      <%= text_field_tag :word, nil, class: "form-control" %>
+    </div>
+    <%= submit_tag "Submit", class: "btn btn-primary" %>
+  <% end %>
+</div>
+

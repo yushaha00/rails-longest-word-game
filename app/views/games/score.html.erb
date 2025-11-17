@@ -1,0 +1,13 @@
+<div class="container mt-5 text-center">
+  <h1 class="text-primary mb-4">Your Result</h1>
+
+  <p class="fs-4">You submitted: <strong><%= @word %></strong></p>
+  <p class="fs-5"><%= @message %></p>
+
+  <% if @score %>
+    <p class="fs-5">Score: <strong><%= @score %></strong></p>
+  <% end %>
+
+  <%= link_to "Try again", new_path, class: "btn btn-outline-primary mt-4" %>
+</div>
+
